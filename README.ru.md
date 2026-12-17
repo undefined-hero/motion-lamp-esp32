@@ -105,4 +105,9 @@ firmware/motion_lamp/motion_lamp.ino   прошивка для Arduino IDE
 docs/wiring.svg                        схема подключения
 README.md                              английская версия
 README.ru.md                           этот файл
+LICENSE                                лицензия MIT
 ```
+
+## Лицензия
+
+Проект распространяется под [лицензией MIT](LICENSE). Его можно свободно использовать, изменять и распространять.

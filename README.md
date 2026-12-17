@@ -105,4 +105,9 @@ firmware/motion_lamp/motion_lamp.ino   Arduino IDE firmware
 docs/wiring.svg                        wiring diagram
 README.md                              this file (English)
 README.ru.md                           Russian version
+LICENSE                                MIT license
 ```
+
+## License
+
+This project is released under the [MIT License](LICENSE). You are free to use, modify and share it.
