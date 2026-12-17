@@ -1,105 +1,108 @@
 # Motion Lamp ESP32
 
-Лампа, которая включается, когда в комнате есть человек, и выключается, когда его нет.
+[Русская версия](README.ru.md)
 
-Присутствие определяет mmWave‑радар **DFRobot C4002**. В отличие от обычного PIR‑датчика он видит и неподвижного человека (например, сидящего за столом), поэтому лампа не гаснет, пока ты в комнате. **ESP32** читает выход датчика и через **реле** включает светодиодную лампу на 5 V.
+A lamp that turns on when someone is in the room and turns off when nobody is there.
 
-![Схема подключения](docs/wiring.svg)
+Presence is detected by a **DFRobot C4002** mmWave radar. Unlike a regular PIR sensor, it also detects a person who is sitting still (for example, at a desk), so the lamp stays on while you are in the room. An **ESP32** reads the sensor output and switches a 5 V LED lamp through a **relay**.
 
-## Компоненты
+![Wiring diagram](docs/wiring.svg)
 
-| Компонент | Описание |
+## Bill of materials
+
+| Part | Description |
 |---|---|
-| Контроллер | Lonely Binary ESP32 (модуль ESP‑32U, внешняя антенна, клеммники) |
-| Датчик | DFRobot C4002 mmWave presence radar (SEN0691) |
-| Реле | 1‑канальный модуль 5 V, Songle SRD‑05VDC‑SL‑C, с оптопарой и перемычкой H/L |
-| Блок питания | 5 V, 2 A |
-| Лампа | 2 светодиодные ленты (18 белых LED, резисторы 150 Ω), ~200 мА при 5 V |
-| Кабель питания | 200 см, 2×0,5 мм² |
-| Кабель к лампе | 400 см, 2×0,5 мм² (20 AWG), многожильный, красный/чёрный |
-| Корпус | Один общий корпус для датчика, ESP32 и реле |
+| Controller | Lonely Binary ESP32 (ESP-32U module, external antenna, screw terminals) |
+| Sensor | DFRobot C4002 mmWave presence radar (SEN0691) |
+| Relay | 1-channel 5 V module, Songle SRD-05VDC-SL-C, with optocoupler and H/L trigger jumper |
+| Power supply | 5 V, 2 A |
+| Lamp | 2 LED strips (18 white LEDs, 150 Ω resistors), ~200 mA at 5 V |
+| Power cable | 200 cm, 2×0.5 mm² |
+| Lamp cable | 400 cm, 2×0.5 mm² (20 AWG), stranded, red/black |
+| Enclosure | One shared enclosure for the sensor, ESP32 and relay |
 
-Понижающий преобразователь не нужен: всё питается от одного блока 5 V.
+No step-down converter is needed: everything runs from a single 5 V supply.
 
-## Подключение
+## Wiring
 
-| Откуда | Куда |
+| From | To |
 |---|---|
-| БП +5V | ESP32 **5V** |
-| БП GND | ESP32 **GND** |
+| PSU +5V | ESP32 **5V** |
+| PSU GND | ESP32 **GND** |
 | C4002 **VIN** | +5V |
 | C4002 **GND** | GND |
 | C4002 **OUT** | ESP32 **GPIO 27** |
-| Реле **VCC** | +5V |
-| Реле **GND** | GND |
-| Реле **IN** | ESP32 **GPIO 26** |
-| Реле **COM** | +5V |
-| Реле **NO** | Лампа **L+** (красный провод) |
-| Лампа **L−** (чёрный провод) | GND |
+| Relay **VCC** | +5V |
+| Relay **GND** | GND |
+| Relay **IN** | ESP32 **GPIO 26** |
+| Relay **COM** | +5V |
+| Relay **NO** | Lamp **L+** (red wire) |
+| Lamp **L−** (black wire) | GND |
 
-Все GND соединяются вместе (общая земля).
+All grounds are connected together (common ground).
 
-> ⚠️ Сверь подписи выводов своего датчика C4002 с [вики DFRobot (SEN0691)](https://wiki.dfrobot.com/). Порядок контактов на плате может отличаться от этой таблицы.
+> ⚠️ Check the pin labels on your C4002 against the [DFRobot wiki (SEN0691)](https://wiki.dfrobot.com/). The pin order on the board may differ from this table.
 
-## Установка Arduino IDE и поддержки ESP32
+## Installing Arduino IDE and ESP32 support
 
-1. Установи [Arduino IDE 2](https://www.arduino.cc/en/software).
-2. Открой **File → Preferences** (на macOS: **Arduino IDE → Settings**).
-3. В поле **Additional boards manager URLs** добавь:
+1. Install [Arduino IDE 2](https://www.arduino.cc/en/software).
+2. Open **File → Preferences** (on macOS: **Arduino IDE → Settings**).
+3. In **Additional boards manager URLs**, add:
    ```
    https://espressif.github.io/arduino-esp32/package_esp32_index.json
    ```
-4. Открой **Tools → Board → Boards Manager**, найди **esp32** (by Espressif Systems) и нажми **Install**.
-5. Выбери плату: **Tools → Board → esp32 → ESP32 Dev Module**.
-6. Подключи ESP32 по USB и выбери порт в **Tools → Port**.
-   Если порт не появляется, установи драйвер USB‑UART (CP210x или CH340, в зависимости от чипа на плате).
+4. Open **Tools → Board → Boards Manager**, search for **esp32** (by Espressif Systems) and click **Install**.
+5. Select the board: **Tools → Board → esp32 → ESP32 Dev Module**.
+6. Connect the ESP32 over USB and select its port in **Tools → Port**.
+   If no port shows up, install the USB-UART driver (CP210x or CH340, depending on the chip on your board).
 
-## Прошивка
+## Flashing
 
-1. Открой `firmware/motion_lamp/motion_lamp.ino` в Arduino IDE.
-2. Нажми **Upload** (стрелка вправо).
-3. Если загрузка не идёт и появляется ошибка вроде `Failed to connect to ESP32` / `Timed out waiting for packet header`, зажми кнопку **BOOT** на плате, когда в окне вывода появится `Connecting...`, и отпусти, когда начнётся запись.
-4. Открой **Tools → Serial Monitor** (115200 бод), чтобы видеть сообщения `lamp ON` / `lamp OFF`.
+1. Open `firmware/motion_lamp/motion_lamp.ino` in Arduino IDE.
+2. Click **Upload** (right arrow).
+3. If the upload fails with an error like `Failed to connect to ESP32` / `Timed out waiting for packet header`, hold the **BOOT** button on the board when `Connecting...` appears in the output window, and release it once writing starts.
+4. Open **Tools → Serial Monitor** (115200 baud) to see `lamp ON` / `lamp OFF` messages.
 
-## Настройки в прошивке
+## Firmware settings
 
-| Константа | По умолчанию | Что делает |
+| Constant | Default | What it does |
 |---|---|---|
-| `SENSOR_PIN` | `27` | Вход от OUT датчика |
-| `RELAY_PIN` | `26` | Выход на IN реле |
-| `RELAY_ACTIVE_LOW` | `true` | Полярность реле (см. ниже) |
-| `OFF_DELAY_MS` | `5000` | Сколько миллисекунд лампа ещё горит после того, как датчик перестал видеть человека |
+| `SENSOR_PIN` | `27` | Input from the sensor OUT pin |
+| `RELAY_PIN` | `26` | Output to the relay IN pin |
+| `RELAY_ACTIVE_LOW` | `true` | Relay polarity (see below) |
+| `OFF_DELAY_MS` | `5000` | How many milliseconds the lamp stays on after the sensor stops detecting a person |
 
-### Про `RELAY_ACTIVE_LOW`
+### About `RELAY_ACTIVE_LOW`
 
-Многие модули реле включаются **низким** уровнем на входе IN. У модуля с перемычкой H/L:
+Many relay modules switch on when the IN pin is pulled **LOW**. On a module with an H/L jumper:
 
-- перемычка на **L** → оставь `RELAY_ACTIVE_LOW = true`;
-- перемычка на **H** → поставь `RELAY_ACTIVE_LOW = false`.
+- jumper on **L** → keep `RELAY_ACTIVE_LOW = true`;
+- jumper on **H** → set `RELAY_ACTIVE_LOW = false`.
 
-Если лампа работает наоборот (горит, когда никого нет), поменяй значение константы или переставь перемычку.
+If the lamp behaves inverted (on when nobody is there), flip the constant or move the jumper.
 
-> Реле с оптопарой, рассчитанное на 5 V, обычно надёжно срабатывает от 3,3 V сигнала ESP32. Если реле щёлкает неуверенно, попробуй переставить перемычку и поменять `RELAY_ACTIVE_LOW`.
+> An optocoupled 5 V relay module usually triggers reliably from the ESP32's 3.3 V signal. If the relay clicks unreliably, try moving the jumper and changing `RELAY_ACTIVE_LOW`.
 
-## Заметки
+## Notes
 
-- **Логика ESP32 — 3,3 V.** Никогда не подавай 5 V на GPIO. Проверь в вики DFRobot, что уровень на выходе OUT датчика C4002 не выше 3,3 V. Если там 5 V, поставь делитель напряжения (например, 10 кΩ + 20 кΩ) между OUT и GPIO 27.
-- Выбор пинов: GPIO 26 и 27 безопасны. Избегай:
-  - 34–39 для выходов (это только входы);
-  - 6–11 (заняты флеш‑памятью);
-  - 0, 2, 12, 15 (strapping‑пины, влияют на загрузку).
-- **Датчик C4002:** питание 3,6–5,5 V, движение до ~11 м, неподвижное присутствие до ~10 м, угол обзора 120°×120°.
-  - Видит сквозь пластик, поэтому его можно ставить внутрь пластикового корпуса.
-  - Перед датчиком не должно быть металла (металлический корпус, фольга, крышка).
-  - Направь датчик в ту часть комнаты, где обычно находится человек.
-- **Ток:** лампа ~200 мА, ESP32 до ~250 мА при работе Wi‑Fi, датчик и реле вместе около 100 мА. Блока 5 V 2 A хватает с запасом.
-- **Провода:** 0,5 мм² достаточно и для 200 см питания, и для 400 см до лампы. Падение напряжения при 200 мА на 4 м кабеля — около 0,03 V.
-- Реле здесь коммутирует только 5 V постоянного тока. Если когда‑нибудь захочешь управлять лампой на 220 V, нужна отдельная изоляция и аккуратный монтаж, это уже другая схема.
+- **ESP32 logic is 3.3 V.** Never put 5 V on a GPIO pin. Check on the DFRobot wiki that the C4002 OUT level is no higher than 3.3 V. If it is 5 V, add a voltage divider (for example 10 kΩ + 20 kΩ) between OUT and GPIO 27.
+- Pin choice: GPIO 26 and 27 are safe. Avoid:
+  - 34–39 for outputs (input only);
+  - 6–11 (used by the flash memory);
+  - 0, 2, 12, 15 (strapping pins, they affect boot).
+- **C4002 sensor:** supply 3.6–5.5 V, motion up to ~11 m, static presence up to ~10 m, 120°×120° field of view.
+  - It sees through plastic, so it can sit inside a plastic enclosure.
+  - Keep metal out of its view (metal enclosure, foil, lid).
+  - Point the sensor at the part of the room where people usually are.
+- **Current:** lamp ~200 mA, ESP32 up to ~250 mA with Wi-Fi active, sensor and relay about 100 mA together. A 5 V 2 A supply has plenty of headroom.
+- **Wires:** 0.5 mm² is enough for both the 200 cm power cable and the 400 cm lamp cable. The voltage drop at 200 mA over 4 m of cable is about 0.03 V.
+- The relay here switches only 5 V DC. If you ever want to control a 230 V lamp, you need proper isolation and careful assembly; that is a different design.
 
-## Структура репозитория
+## Repository layout
 
 ```
-firmware/motion_lamp/motion_lamp.ino   прошивка для Arduino IDE
-docs/wiring.svg                        схема подключения
-README.md                              этот файл
+firmware/motion_lamp/motion_lamp.ino   Arduino IDE firmware
+docs/wiring.svg                        wiring diagram
+README.md                              this file (English)
+README.ru.md                           Russian version
 ```
