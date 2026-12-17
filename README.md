@@ -32,6 +32,8 @@ No step-down converter is needed: everything runs from a single 5 V supply.
 | C4002 **VIN** | +5V |
 | C4002 **GND** | GND |
 | C4002 **OUT** | ESP32 **GPIO 27** |
+| C4002 **TX** | ESP32 **GPIO 16** (RX2), for sensor settings |
+| C4002 **RX** | ESP32 **GPIO 17** (TX2), for sensor settings |
 | Relay **VCC** | +5V |
 | Relay **GND** | GND |
 | Relay **IN** | ESP32 **GPIO 26** |
@@ -56,6 +58,15 @@ All grounds are connected together (common ground).
 6. Connect the ESP32 over USB and select its port in **Tools → Port**.
    If no port shows up, install the USB-UART driver (CP210x or CH340, depending on the chip on your board).
 
+## Installing the C4002 library
+
+The firmware sends settings to the sensor over UART, so it needs the DFRobot_C4002 library:
+
+1. Open **Sketch → Include Library → Manage Libraries**, search for **DFRobot_C4002** and install it.
+2. If it isn't listed, download the ZIP from [github.com/DFRobot/DFRobot_C4002](https://github.com/DFRobot/DFRobot_C4002) (**Code → Download ZIP**) and add it with **Sketch → Include Library → Add .ZIP Library**.
+
+If you don't connect TX/RX, set `USE_SENSOR_UART` to `false`: the lamp will still work from the OUT pin with the sensor's default settings.
+
 ## Flashing
 
 1. Open `firmware/motion_lamp/motion_lamp.ino` in Arduino IDE.
@@ -70,7 +81,12 @@ All grounds are connected together (common ground).
 | `SENSOR_PIN` | `27` | Input from the sensor OUT pin |
 | `RELAY_PIN` | `26` | Output to the relay IN pin |
 | `RELAY_ACTIVE_LOW` | `true` | Relay polarity (see below) |
-| `OFF_DELAY_MS` | `5000` | How many milliseconds the lamp stays on after the sensor stops detecting a person |
+| `OFF_DELAY_MS` | `0` | Extra milliseconds the lamp stays on after the sensor OUT goes low |
+| `USE_SENSOR_UART` | `true` | Send the settings below to the sensor on every boot (needs TX/RX wires) |
+| `SENSOR_RANGE_MAX_CM` | `400` | Farthest detection distance, cm (up to 1100). Lower it if the lamp never turns off |
+| `SENSOR_DISAPPEAR_DELAY_S` | `10` | Seconds the sensor keeps OUT high after the person leaves |
+| `SENSOR_MOTION_SENSITIVITY` / `SENSOR_PRESENCE_SENSITIVITY` | `1` | 0 = low, 1 = mid, 2 = high |
+| `SENSOR_RUN_CALIBRATION` | `false` | Teach the sensor what the empty room looks like (see below) |
 
 ### About `RELAY_ACTIVE_LOW`
 
@@ -82,6 +98,18 @@ Many relay modules switch on when the IN pin is pulled **LOW**. On a module with
 If the lamp behaves inverted (on when nobody is there), flip the constant or move the jumper.
 
 > An optocoupled 5 V relay module usually triggers reliably from the ESP32's 3.3 V signal. If the relay clicks unreliably, try moving the jumper and changing `RELAY_ACTIVE_LOW`.
+
+### The lamp never turns off
+
+The C4002 is very sensitive: it detects breathing up to ~10 m away and sees through plastic and thin walls.
+
+1. Mount the sensor firmly. If it hangs on its wires and sways, the radar sees the whole room moving.
+2. Point it away from where you sit while testing, then leave the room for 1–2 minutes.
+3. Lower `SENSOR_RANGE_MAX_CM` to the size of the room.
+4. Lower the sensitivity to `0`.
+5. Run the environment calibration: set `SENSOR_RUN_CALIBRATION = true`, upload, leave the room within 10 s and stay out for ~40 s. Then set it back to `false` and upload again.
+
+With `DEBUG` on, Serial Monitor prints what the sensor sees every second, for example `static presence at 2.40 m`. That tells you what keeps the lamp on.
 
 ## Notes
 
