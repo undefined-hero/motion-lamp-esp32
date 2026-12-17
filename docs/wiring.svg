@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" font-family="Arial, Helvetica, sans-serif" font-size="14">
+  <rect width="1000" height="620" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Motion lamp: схема подключения</text>
+
+  <!-- Enclosure -->
+  <rect x="250" y="70" width="540" height="420" rx="14" fill="none" stroke="#999" stroke-dasharray="8 6"/>
+  <text x="262" y="92" fill="#777" font-size="13">Общий корпус</text>
+
+  <!-- 5V rail and GND rail -->
+  <line x1="200" y1="140" x2="740" y2="140" stroke="#d62828" stroke-width="4"/>
+  <text x="560" y="132" fill="#d62828" font-weight="bold">+5V</text>
+  <line x1="200" y1="450" x2="740" y2="450" stroke="#222" stroke-width="4"/>
+  <text x="560" y="472" fill="#222" font-weight="bold">GND (общая)</text>
+
+  <!-- Power supply -->
+  <rect x="30" y="230" width="140" height="130" rx="10" fill="#f1f1f1" stroke="#444" stroke-width="2"/>
+  <text x="100" y="270" text-anchor="middle" font-weight="bold">Блок питания</text>
+  <text x="100" y="292" text-anchor="middle">5 V, 2 A</text>
+  <text x="100" y="314" text-anchor="middle" font-size="12" fill="#555">кабель 200 см</text>
+  <text x="100" y="332" text-anchor="middle" font-size="12" fill="#555">2×0,5 мм²</text>
+  <polyline points="170,250 200,250 200,140" fill="none" stroke="#d62828" stroke-width="4"/>
+  <polyline points="170,340 200,340 200,450" fill="none" stroke="#222" stroke-width="4"/>
+  <text x="176" y="244" font-size="12" fill="#d62828">+</text>
+  <text x="176" y="334" font-size="12" fill="#222">−</text>
+
+  <!-- Sensor -->
+  <rect x="280" y="180" width="150" height="110" rx="10" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="355" y="208" text-anchor="middle" font-weight="bold">C4002</text>
+  <text x="355" y="226" text-anchor="middle" font-size="12" fill="#555">mmWave (SEN0691)</text>
+  <text x="290" y="252" font-size="12">VIN</text>
+  <text x="290" y="270" font-size="12">GND</text>
+  <text x="392" y="262" font-size="12">OUT</text>
+  <polyline points="310,180 310,140" fill="none" stroke="#d62828" stroke-width="3"/>
+  <circle cx="310" cy="140" r="5" fill="#d62828"/>
+  <polyline points="300,290 300,450" fill="none" stroke="#222" stroke-width="3"/>
+  <circle cx="300" cy="450" r="5" fill="#222"/>
+
+  <!-- ESP32 -->
+  <rect x="460" y="230" width="140" height="160" rx="10" fill="#eef7ee" stroke="#2f855a" stroke-width="2"/>
+  <text x="530" y="258" text-anchor="middle" font-weight="bold">ESP32</text>
+  <text x="530" y="276" text-anchor="middle" font-size="12" fill="#555">Lonely Binary</text>
+  <text x="470" y="312" font-size="12">GPIO27</text>
+  <text x="548" y="312" font-size="12">GPIO26</text>
+  <text x="470" y="370" font-size="12">5V</text>
+  <text x="560" y="370" font-size="12">GND</text>
+  <!-- sensor OUT -> GPIO27 -->
+  <polyline points="430,258 445,258 445,308 460,308" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+  <!-- ESP 5V -->
+  <polyline points="470,390 470,410 230,410 230,140" fill="none" stroke="#d62828" stroke-width="3"/>
+  <circle cx="230" cy="140" r="5" fill="#d62828"/>
+  <!-- ESP GND -->
+  <polyline points="580,390 580,450" fill="none" stroke="#222" stroke-width="3"/>
+  <circle cx="580" cy="450" r="5" fill="#222"/>
+
+  <!-- Relay -->
+  <rect x="630" y="200" width="140" height="190" rx="10" fill="#fdf3e6" stroke="#c05621" stroke-width="2"/>
+  <text x="700" y="228" text-anchor="middle" font-weight="bold">Реле 5 V</text>
+  <text x="700" y="246" text-anchor="middle" font-size="12" fill="#555">SRD-05VDC-SL-C</text>
+  <text x="640" y="282" font-size="12">VCC</text>
+  <text x="640" y="312" font-size="12">IN</text>
+  <text x="640" y="372" font-size="12">GND</text>
+  <text x="732" y="282" font-size="12">COM</text>
+  <text x="740" y="332" font-size="12">NO</text>
+  <!-- GPIO26 -> IN -->
+  <polyline points="600,308 630,308" fill="none" stroke="#c05621" stroke-width="3"/>
+  <!-- VCC -->
+  <polyline points="660,200 660,140" fill="none" stroke="#d62828" stroke-width="3"/>
+  <circle cx="660" cy="140" r="5" fill="#d62828"/>
+  <!-- relay GND -->
+  <polyline points="680,390 680,450" fill="none" stroke="#222" stroke-width="3"/>
+  <circle cx="680" cy="450" r="5" fill="#222"/>
+  <!-- COM from 5V -->
+  <polyline points="740,140 740,200" fill="none" stroke="#d62828" stroke-width="3"/>
+  <circle cx="740" cy="140" r="5" fill="#d62828"/>
+  <!-- NO -> lamp + -->
+  <polyline points="770,328 870,328 870,300" fill="none" stroke="#d62828" stroke-width="3"/>
+  <!-- lamp - -> GND -->
+  <polyline points="910,300 910,560 220,560 220,450" fill="none" stroke="#222" stroke-width="3"/>
+  <circle cx="220" cy="450" r="5" fill="#222"/>
+
+  <!-- Lamp -->
+  <rect x="830" y="190" width="120" height="110" rx="10" fill="#fffbea" stroke="#b7791f" stroke-width="2"/>
+  <text x="890" y="220" text-anchor="middle" font-weight="bold">Лампа</text>
+  <text x="890" y="238" text-anchor="middle" font-size="12" fill="#555">2 LED-ленты</text>
+  <text x="890" y="254" text-anchor="middle" font-size="12" fill="#555">~200 мА, 5 V</text>
+  <text x="845" y="292" font-size="12" fill="#d62828">L+</text>
+  <text x="918" y="292" font-size="12">L−</text>
+  <text x="890" y="545" text-anchor="middle" font-size="12" fill="#555">кабель к лампе 400 см, 2×0,5 мм²</text>
+
+  <!-- Legend -->
+  <g font-size="12">
+    <line x1="30" y1="590" x2="60" y2="590" stroke="#d62828" stroke-width="4"/><text x="66" y="594">+5V</text>
+    <line x1="120" y1="590" x2="150" y2="590" stroke="#222" stroke-width="4"/><text x="156" y="594">GND</text>
+    <line x1="210" y1="590" x2="240" y2="590" stroke="#2b6cb0" stroke-width="4"/><text x="246" y="594">сигнал датчика (3,3 V)</text>
+    <line x1="420" y1="590" x2="450" y2="590" stroke="#c05621" stroke-width="4"/><text x="456" y="594">управление реле</text>
+  </g>
+</svg>
