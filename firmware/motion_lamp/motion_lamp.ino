@@ -9,8 +9,8 @@
  *
  * Wiring:
  *   C4002 OUT  -> GPIO 27 (input)
- *   C4002 TX   -> GPIO 16 (ESP32 RX)   optional, for sensor settings
- *   C4002 RX   -> GPIO 17 (ESP32 TX)   optional, for sensor settings
+ *   C4002 TX   -> GPIO 33 (ESP32 RX)   optional, for sensor settings
+ *   C4002 RX   -> GPIO 32 (ESP32 TX)   optional, for sensor settings
  *   Relay IN   -> GPIO 26 (output)
  *   C4002 VIN, Relay VCC, Relay COM -> 5V
  *   All GND together.
@@ -21,8 +21,8 @@
 // ---- Pins ----
 const int SENSOR_PIN  = 27;  // C4002 OUT
 const int RELAY_PIN   = 26;  // Relay module IN
-const int SENSOR_RX   = 16;  // ESP32 RX  <- C4002 TX
-const int SENSOR_TX   = 17;  // ESP32 TX  -> C4002 RX
+const int SENSOR_RX   = 33;  // ESP32 RX  <- C4002 TX (any free GPIO works)
+const int SENSOR_TX   = 32;  // ESP32 TX  -> C4002 RX (any free GPIO works, not 34-39)
 
 // ---- Relay polarity ----
 // Many relay modules (including Songle SRD-05VDC-SL-C boards with an H/L
@@ -40,7 +40,7 @@ const bool RELAY_ACTIVE_LOW = true;
 const unsigned long OFF_DELAY_MS = 0;
 
 // ---- C4002 settings over UART ----
-// Set to true after wiring sensor TX/RX to GPIO 16/17 and installing the
+// Set to true after wiring sensor TX/RX to GPIO 33/32 and installing the
 // DFRobot_C4002 library. The settings are sent to the sensor on every boot.
 #define USE_SENSOR_UART true
 
@@ -92,7 +92,7 @@ void configureSensor() {
     if (!sensorUartOk) delay(500);
   }
   if (!sensorUartOk) {
-    if (DEBUG) Serial.println("C4002 UART not responding. Check TX/RX wires (TX->16, RX->17). Using OUT pin with sensor defaults.");
+    if (DEBUG) Serial.println("C4002 UART not responding. Check TX/RX wires (sensor TX->33, RX->32). Using OUT pin with sensor defaults.");
     return;
   }
   if (DEBUG) Serial.println("C4002 UART connected");

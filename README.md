@@ -32,8 +32,8 @@ No step-down converter is needed: everything runs from a single 5 V supply.
 | C4002 **VIN** | +5V |
 | C4002 **GND** | GND |
 | C4002 **OUT** | ESP32 **GPIO 27** |
-| C4002 **TX** | ESP32 **GPIO 16** (RX2), for sensor settings |
-| C4002 **RX** | ESP32 **GPIO 17** (TX2), for sensor settings |
+| C4002 **TX** | ESP32 **GPIO 33**, for sensor settings |
+| C4002 **RX** | ESP32 **GPIO 32**, for sensor settings |
 | Relay **VCC** | +5V |
 | Relay **GND** | GND |
 | Relay **IN** | ESP32 **GPIO 26** |
