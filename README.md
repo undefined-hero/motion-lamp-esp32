@@ -109,7 +109,7 @@ The C4002 is very sensitive: it detects breathing up to ~10 m away and sees thro
 4. Lower the sensitivity to `0`.
 5. Run the environment calibration: set `SENSOR_RUN_CALIBRATION = true`, upload, leave the room within 10 s and stay out for ~40 s. Then set it back to `false` and upload again.
 
-With `DEBUG` on, Serial Monitor prints what the sensor sees every second, for example `static presence at 2.40 m`. That tells you what keeps the lamp on.
+With `DEBUG` on, Serial Monitor prints the sensor state whenever it changes, for example `Sensor: static presence` or `Sensor: no target`.
 
 ## Notes
 

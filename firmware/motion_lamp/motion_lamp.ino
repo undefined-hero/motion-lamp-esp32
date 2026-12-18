@@ -46,7 +46,7 @@ const unsigned long OFF_DELAY_MS = 0;
 
 // Detection range in cm (0..1100). Anything farther than MAX is ignored.
 // Reduce MAX so the radar doesn't see the next room or the hallway.
-const uint16_t SENSOR_RANGE_MIN_CM = 0;
+const uint16_t SENSOR_RANGE_MIN_CM = 30;  // ignore things right at the sensor (wires, enclosure)
 const uint16_t SENSOR_RANGE_MAX_CM = 400;
 
 // Seconds the sensor keeps OUT high after the person is gone.
@@ -127,7 +127,10 @@ void configureSensor() {
   }
 }
 
+// Prints the sensor state reported over UART, only when it changes.
+// (Distances from the library are not printed: on ESP32 they come out wrong.)
 void printSensorReadings() {
+  static int lastState = -1;
   sRetResult_t r = c4002.getNoteInfo();
   if (r.noteType == eCalibration) {
     Serial.print("Calibration countdown: ");
@@ -137,21 +140,15 @@ void printSensorReadings() {
   }
   if (r.noteType != eResult) return;
 
-  eTargetState_t st = c4002.getTargetState();
+  int st = (int)c4002.getTargetState();
+  if (st == lastState) return;
+  lastState = st;
+
   Serial.print("Sensor: ");
-  if (st == eNoTarget) {
-    Serial.println("no target");
-  } else if (st == ePresence) {
-    Serial.print("static presence at ");
-    Serial.print(c4002.getPresenceTargetInfo().distance);
-    Serial.println(" m");
-  } else if (st == eMotion) {
-    Serial.print("motion at ");
-    Serial.print(c4002.getMotionTargetInfo().distance);
-    Serial.println(" m");
-  } else {
-    Serial.println("?");
-  }
+  if (st == eNoTarget) Serial.println("no target");
+  else if (st == ePresence) Serial.println("static presence");
+  else if (st == eMotion) Serial.println("motion");
+  else Serial.println(st);
 }
 #endif
 
