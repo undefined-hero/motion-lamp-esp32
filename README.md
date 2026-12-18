@@ -130,6 +130,7 @@ With `DEBUG` on, Serial Monitor prints the sensor state whenever it changes, for
 
 ```
 firmware/motion_lamp/motion_lamp.ino   Arduino IDE firmware
+enclosure/                             3D-printable enclosure (STL + OpenSCAD)
 docs/wiring.svg                        wiring diagram
 README.md                              this file (English)
 README.ru.md                           Russian version

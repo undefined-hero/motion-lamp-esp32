@@ -130,6 +130,7 @@ C4002 очень чувствительный: он замечает дыхан�
 
 ```
 firmware/motion_lamp/motion_lamp.ino   прошивка для Arduino IDE
+enclosure/                             корпус для 3D-печати (STL + OpenSCAD)
 docs/wiring.svg                        схема подключения
 README.md                              английская версия
 README.ru.md                           этот файл
