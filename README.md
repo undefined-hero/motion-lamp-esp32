@@ -14,7 +14,7 @@ Presence is detected by a **DFRobot C4002** mmWave radar. Unlike a regular PIR s
 |---|---|
 | Controller | Lonely Binary ESP32 (ESP-32U module, external antenna, screw terminals) |
 | Sensor | DFRobot C4002 mmWave presence radar (SEN0691) |
-| Relay | 1-channel 5 V module, Songle SRD-05VDC-SL-C, with optocoupler and H/L trigger jumper |
+| Relay | 1-channel **3 V / 3.3 V** relay module, Songle SRD-03VDC-SL-C, optocoupler, high-level trigger: [Teyleten Robot, pack of 5 (Amazon)](https://www.amazon.com/dp/B07XGZSYJV). VCC goes to **3V3**, not 5V |
 | Power supply | 5 V, 2 A |
 | Lamp | 2 LED strips (18 white LEDs, 150 Ω resistors), ~200 mA at 5 V |
 | Power cable | 200 cm, 2×0.5 mm² |
