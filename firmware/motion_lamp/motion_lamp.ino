@@ -1,52 +1,51 @@
 /*
- * Motion lamp: ESP32 + DFRobot C4002 mmWave presence sensor + 5 V relay.
+ * Motion lamp: YD-RP2040 + DFRobot C4002 mmWave presence sensor + 3.3 V relay.
  *
  * The lamp is on while the sensor reports presence and off otherwise.
  *
- * Board: "ESP32 Dev Module" (Arduino IDE, esp32 core by Espressif).
- * Library (only if USE_SENSOR_UART is true): DFRobot_C4002
- *   https://github.com/DFRobot/DFRobot_C4002
+ * Arduino IDE:
+ *   Boards Manager URL:
+ *     https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+ *   Board: "Raspberry Pi Pico/RP2040" -> "VCC-GND YD RP2040"
+ *   Library (only if USE_SENSOR_UART is true): DFRobot_C4002
+ *     https://github.com/DFRobot/DFRobot_C4002
  *
- * Wiring:
- *   C4002 OUT  -> GPIO 27 (input)
- *   C4002 TX   -> GPIO 33 (ESP32 RX)   optional, for sensor settings
- *   C4002 RX   -> GPIO 32 (ESP32 TX)   optional, for sensor settings
- *   Relay IN   -> GPIO 26 (output)
- *   C4002 VIN, Relay VCC, Relay COM -> 5V
- *   All GND together.
+ * Wiring (numbers = pin labels on the YD-RP2040 board):
+ *   C4002 OUT  -> 2   (input)
+ *   C4002 TX   -> 5   (RP2040 UART1 RX)   for sensor settings
+ *   C4002 RX   -> 4   (RP2040 UART1 TX)   for sensor settings
+ *   Relay IN   -> 3   (output)
+ *   C4002 VIN  -> 5V,  Relay VCC -> 3V3,  Relay COM -> 5V
+ *   Power supply 5V -> board "Vin (VSYS)". All GND together.
  *
- * ESP32 GPIOs are 3.3 V only. Never connect 5 V to a GPIO pin.
+ * RP2040 GPIOs are 3.3 V only. Never connect 5 V to a GPIO pin.
  */
 
 // ---- Pins ----
-const int SENSOR_PIN  = 27;  // C4002 OUT
-const int RELAY_PIN   = 26;  // Relay module IN
-const int SENSOR_RX   = 33;  // ESP32 RX  <- C4002 TX (any free GPIO works)
-const int SENSOR_TX   = 32;  // ESP32 TX  -> C4002 RX (any free GPIO works, not 34-39)
+const int SENSOR_PIN = 2;   // C4002 OUT
+const int RELAY_PIN  = 3;   // Relay module IN
+const int SENSOR_TX  = 4;   // RP2040 TX -> C4002 RX  (UART1 TX: 4, 8, 20)
+const int SENSOR_RX  = 5;   // RP2040 RX <- C4002 TX  (UART1 RX: 5, 9, 21)
 
 // ---- Relay polarity ----
-// Many relay modules (including Songle SRD-05VDC-SL-C boards with an H/L
-// jumper set to "L") switch ON when IN is pulled LOW.
-//   true  -> LOW turns the relay on  (jumper on L / "low level trigger")
-//   false -> HIGH turns the relay on (jumper on H / "high level trigger")
-// If the lamp behaves inverted (on when nobody is there), flip this value
-// or move the jumper on the relay module.
-const bool RELAY_ACTIVE_LOW = true;
+// The Teyleten 3 V relay module switches ON when IN is HIGH -> false.
+// Modules that switch ON when IN is LOW (jumper on "L") -> true.
+// If the lamp behaves inverted (on when nobody is there), flip this value.
+const bool RELAY_ACTIVE_LOW = false;
 
 // ---- Timing ----
-// Extra time the lamp stays on after the sensor stops reporting presence.
-// The C4002 has its own hold time too (SENSOR_DISAPPEAR_DELAY_S below);
-// set to 0 to rely only on the sensor.
+// Extra time the lamp stays on after the sensor OUT goes low.
+// The C4002 has its own hold time (SENSOR_DISAPPEAR_DELAY_S below).
 const unsigned long OFF_DELAY_MS = 0;
 
 // ---- C4002 settings over UART ----
-// Set to true after wiring sensor TX/RX to GPIO 33/32 and installing the
-// DFRobot_C4002 library. The settings are sent to the sensor on every boot.
+// Set to false if TX/RX are not connected or the library isn't installed:
+// the lamp then works from the OUT pin with the sensor's own settings.
 #define USE_SENSOR_UART true
 
-// Detection range in cm (0..1100). Anything farther than MAX is ignored.
-// Reduce MAX so the radar doesn't see the next room or the hallway.
-const uint16_t SENSOR_RANGE_MIN_CM = 30;  // ignore things right at the sensor (wires, enclosure)
+// Detection range in cm (0..1100). Lower MAX if the radar sees the next room.
+// MIN ignores things right at the sensor (wires, enclosure).
+const uint16_t SENSOR_RANGE_MIN_CM = 30;
 const uint16_t SENSOR_RANGE_MAX_CM = 400;
 
 // Seconds the sensor keeps OUT high after the person is gone.
@@ -61,12 +60,12 @@ const uint8_t SENSOR_PRESENCE_SENSITIVITY = 1;
 // 10 s and stay out for ~40 s. Then set back to false and upload again.
 const bool SENSOR_RUN_CALIBRATION = false;
 
-// Print state changes and sensor readings to Serial Monitor (115200 baud).
+// Print state changes to Serial Monitor (USB, 115200 baud).
 const bool DEBUG = true;
 
 #if USE_SENSOR_UART
 #include "DFRobot_C4002.h"
-DFRobot_C4002 c4002(&Serial2, 115200, SENSOR_RX, SENSOR_TX);
+DFRobot_C4002 c4002(&Serial2, 115200);   // Serial2 = UART1 on arduino-pico
 bool sensorUartOk = false;
 #endif
 
@@ -86,13 +85,16 @@ void report(const char *name, bool ok) {
 }
 
 void configureSensor() {
+  Serial2.setTX(SENSOR_TX);
+  Serial2.setRX(SENSOR_RX);
+
   // Try a few times: the sensor needs a moment after power-up.
   for (int i = 0; i < 5 && !sensorUartOk; i++) {
-    sensorUartOk = c4002.begin();  // no outPin: we read GPIO 27 ourselves
+    sensorUartOk = c4002.begin();  // no outPin: we read SENSOR_PIN ourselves
     if (!sensorUartOk) delay(500);
   }
   if (!sensorUartOk) {
-    if (DEBUG) Serial.println("C4002 UART not responding. Check TX/RX wires (sensor TX->33, RX->32). Using OUT pin with sensor defaults.");
+    if (DEBUG) Serial.println("C4002 UART not responding. Check wires (sensor TX->5, RX->4). Using OUT pin with sensor defaults.");
     return;
   }
   if (DEBUG) Serial.println("C4002 UART connected");
@@ -128,7 +130,7 @@ void configureSensor() {
 }
 
 // Prints the sensor state reported over UART, only when it changes.
-// (Distances from the library are not printed: on ESP32 they come out wrong.)
+// (Distances from the library are not printed: they come out wrong on 32-bit boards.)
 void printSensorReadings() {
   static int lastState = -1;
   sRetResult_t r = c4002.getNoteInfo();
@@ -153,17 +155,16 @@ void printSensorReadings() {
 #endif
 
 void setup() {
-  // Set the "off" level before switching the pin to output,
-  // so the lamp doesn't flash on boot.
-  digitalWrite(RELAY_PIN, RELAY_ACTIVE_LOW ? HIGH : LOW);
   pinMode(RELAY_PIN, OUTPUT);
-  setRelay(false);
+  setRelay(false);   // lamp off while booting
 
   pinMode(SENSOR_PIN, INPUT_PULLDOWN);
 
   if (DEBUG) {
     Serial.begin(115200);
-    delay(200);
+    // Wait up to 2 s for Serial Monitor so the first messages aren't lost.
+    unsigned long t0 = millis();
+    while (!Serial && millis() - t0 < 2000) delay(10);
     Serial.println("Motion lamp started");
   }
 

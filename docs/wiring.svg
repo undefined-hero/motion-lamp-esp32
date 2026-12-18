@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" font-family="Arial, Helvetica, sans-serif" font-size="14">
-  <rect width="1000" height="620" fill="#ffffff"/>
-  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Motion lamp: wiring diagram</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" font-family="Arial, Helvetica, sans-serif" font-size="14">
+  <rect width="1000" height="640" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Motion lamp: wiring diagram (YD-RP2040)</text>
 
   <!-- Enclosure -->
-  <rect x="250" y="70" width="540" height="420" rx="14" fill="none" stroke="#999" stroke-dasharray="8 6"/>
+  <rect x="250" y="70" width="540" height="430" rx="14" fill="none" stroke="#999" stroke-dasharray="8 6"/>
   <text x="262" y="92" fill="#777" font-size="13">Shared enclosure</text>
 
   <!-- 5V rail and GND rail -->
-  <line x1="200" y1="140" x2="740" y2="140" stroke="#d62828" stroke-width="4"/>
-  <text x="560" y="132" fill="#d62828" font-weight="bold">+5V</text>
-  <line x1="200" y1="450" x2="740" y2="450" stroke="#222" stroke-width="4"/>
-  <text x="560" y="472" fill="#222" font-weight="bold">GND (common)</text>
+  <line x1="200" y1="140" x2="760" y2="140" stroke="#d62828" stroke-width="4"/>
+  <text x="520" y="132" fill="#d62828" font-weight="bold">+5V</text>
+  <line x1="200" y1="460" x2="760" y2="460" stroke="#222" stroke-width="4"/>
+  <text x="520" y="482" fill="#222" font-weight="bold">GND (common)</text>
 
   <!-- Power supply -->
   <rect x="30" y="230" width="140" height="130" rx="10" fill="#f1f1f1" stroke="#444" stroke-width="2"/>
@@ -19,71 +19,70 @@
   <text x="100" y="314" text-anchor="middle" font-size="12" fill="#555">cable 200 cm</text>
   <text x="100" y="332" text-anchor="middle" font-size="12" fill="#555">2×0.5 mm²</text>
   <polyline points="170,250 200,250 200,140" fill="none" stroke="#d62828" stroke-width="4"/>
-  <polyline points="170,340 200,340 200,450" fill="none" stroke="#222" stroke-width="4"/>
+  <polyline points="170,340 200,340 200,460" fill="none" stroke="#222" stroke-width="4"/>
   <text x="176" y="244" font-size="12" fill="#d62828">+</text>
   <text x="176" y="334" font-size="12" fill="#222">−</text>
 
   <!-- Sensor -->
-  <rect x="280" y="180" width="150" height="110" rx="10" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="2"/>
-  <text x="355" y="208" text-anchor="middle" font-weight="bold">C4002</text>
-  <text x="355" y="226" text-anchor="middle" font-size="12" fill="#555">mmWave (SEN0691)</text>
+  <rect x="280" y="180" width="150" height="130" rx="10" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="355" y="206" text-anchor="middle" font-weight="bold">C4002</text>
+  <text x="355" y="224" text-anchor="middle" font-size="12" fill="#555">mmWave (SEN0691)</text>
   <text x="290" y="252" font-size="12">VIN</text>
-  <text x="290" y="270" font-size="12">GND</text>
-  <text x="392" y="262" font-size="12">OUT</text>
+  <text x="290" y="272" font-size="12">GND</text>
+  <text x="398" y="252" font-size="12">OUT</text>
+  <text x="404" y="276" font-size="12">TX</text>
+  <text x="404" y="298" font-size="12">RX</text>
   <polyline points="310,180 310,140" fill="none" stroke="#d62828" stroke-width="3"/>
   <circle cx="310" cy="140" r="5" fill="#d62828"/>
-  <polyline points="300,290 300,450" fill="none" stroke="#222" stroke-width="3"/>
-  <circle cx="300" cy="450" r="5" fill="#222"/>
+  <polyline points="300,310 300,460" fill="none" stroke="#222" stroke-width="3"/>
+  <circle cx="300" cy="460" r="5" fill="#222"/>
 
-  <!-- ESP32 -->
-  <rect x="460" y="230" width="140" height="160" rx="10" fill="#eef7ee" stroke="#2f855a" stroke-width="2"/>
-  <text x="530" y="258" text-anchor="middle" font-weight="bold">ESP32</text>
-  <text x="530" y="276" text-anchor="middle" font-size="12" fill="#555">Lonely Binary</text>
-  <text x="470" y="312" font-size="12">GPIO27</text>
-  <text x="548" y="312" font-size="12">GPIO26</text>
-  <text x="470" y="370" font-size="12">5V</text>
-  <text x="560" y="370" font-size="12">GND</text>
-  <!-- sensor OUT -> GPIO27 -->
-  <polyline points="430,258 445,258 445,308 460,308" fill="none" stroke="#2b6cb0" stroke-width="3"/>
-  <!-- sensor TX/RX -> ESP32 UART2 (optional, for settings) -->
-  <text x="404" y="278" font-size="11">TX</text>
-  <text x="404" y="289" font-size="11">RX</text>
-  <polyline points="430,275 440,275 440,328 460,328" fill="none" stroke="#2f855a" stroke-width="2.5" stroke-dasharray="6 3"/>
-  <polyline points="430,286 435,286 435,344 460,344" fill="none" stroke="#2f855a" stroke-width="2.5" stroke-dasharray="6 3"/>
-  <text x="470" y="332" font-size="12">GPIO33</text>
-  <text x="470" y="348" font-size="12">GPIO32</text>
-  <!-- ESP 5V -->
-  <polyline points="470,390 470,410 230,410 230,140" fill="none" stroke="#d62828" stroke-width="3"/>
+  <!-- RP2040 -->
+  <rect x="470" y="220" width="140" height="190" rx="10" fill="#f6ecf7" stroke="#8a2d8f" stroke-width="2"/>
+  <text x="540" y="246" text-anchor="middle" font-weight="bold">YD-RP2040</text>
+  <text x="480" y="272" font-size="12">2</text>
+  <text x="480" y="296" font-size="12">5 (RX)</text>
+  <text x="480" y="318" font-size="12">4 (TX)</text>
+  <text x="590" y="272" font-size="12">3</text>
+  <text x="574" y="318" font-size="12">3V3</text>
+  <text x="480" y="392" font-size="12">Vin</text>
+  <text x="572" y="392" font-size="12">GND</text>
+  <!-- sensor OUT -> 2 -->
+  <polyline points="430,248 450,248 450,268 470,268" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+  <!-- sensor TX -> 5, RX -> 4 (UART) -->
+  <polyline points="430,272 444,272 444,292 470,292" fill="none" stroke="#2f855a" stroke-width="2.5" stroke-dasharray="6 3"/>
+  <polyline points="430,294 438,294 438,314 470,314" fill="none" stroke="#2f855a" stroke-width="2.5" stroke-dasharray="6 3"/>
+  <!-- Vin from 5V -->
+  <polyline points="490,410 490,430 230,430 230,140" fill="none" stroke="#d62828" stroke-width="3"/>
   <circle cx="230" cy="140" r="5" fill="#d62828"/>
-  <!-- ESP GND -->
-  <polyline points="580,390 580,450" fill="none" stroke="#222" stroke-width="3"/>
-  <circle cx="580" cy="450" r="5" fill="#222"/>
+  <!-- GND -->
+  <polyline points="590,410 590,460" fill="none" stroke="#222" stroke-width="3"/>
+  <circle cx="590" cy="460" r="5" fill="#222"/>
 
   <!-- Relay -->
-  <rect x="630" y="200" width="140" height="190" rx="10" fill="#fdf3e6" stroke="#c05621" stroke-width="2"/>
-  <text x="700" y="228" text-anchor="middle" font-weight="bold">Relay 5 V</text>
-  <text x="700" y="246" text-anchor="middle" font-size="12" fill="#555">SRD-05VDC-SL-C</text>
-  <text x="640" y="282" font-size="12">VCC</text>
-  <text x="640" y="312" font-size="12">IN</text>
-  <text x="640" y="372" font-size="12">GND</text>
-  <text x="732" y="282" font-size="12">COM</text>
-  <text x="740" y="332" font-size="12">NO</text>
-  <!-- GPIO26 -> IN -->
-  <polyline points="600,308 630,308" fill="none" stroke="#c05621" stroke-width="3"/>
-  <!-- VCC -->
-  <polyline points="660,200 660,140" fill="none" stroke="#d62828" stroke-width="3"/>
-  <circle cx="660" cy="140" r="5" fill="#d62828"/>
+  <rect x="640" y="200" width="140" height="210" rx="10" fill="#fdf3e6" stroke="#c05621" stroke-width="2"/>
+  <text x="710" y="226" text-anchor="middle" font-weight="bold">Relay 3.3 V</text>
+  <text x="710" y="244" text-anchor="middle" font-size="12" fill="#555">SRD-03VDC-SL-C</text>
+  <text x="650" y="272" font-size="12">IN</text>
+  <text x="650" y="318" font-size="12">VCC</text>
+  <text x="650" y="392" font-size="12">GND</text>
+  <text x="740" y="282" font-size="12">COM</text>
+  <text x="750" y="342" font-size="12">NO</text>
+  <!-- 3 -> IN -->
+  <polyline points="610,268 640,268" fill="none" stroke="#c05621" stroke-width="3"/>
+  <!-- 3V3 -> VCC -->
+  <polyline points="610,314 640,314" fill="none" stroke="#e67e22" stroke-width="3"/>
   <!-- relay GND -->
-  <polyline points="680,390 680,450" fill="none" stroke="#222" stroke-width="3"/>
-  <circle cx="680" cy="450" r="5" fill="#222"/>
+  <polyline points="690,410 690,460" fill="none" stroke="#222" stroke-width="3"/>
+  <circle cx="690" cy="460" r="5" fill="#222"/>
   <!-- COM from 5V -->
-  <polyline points="740,140 740,200" fill="none" stroke="#d62828" stroke-width="3"/>
-  <circle cx="740" cy="140" r="5" fill="#d62828"/>
+  <polyline points="750,140 750,200" fill="none" stroke="#d62828" stroke-width="3"/>
+  <circle cx="750" cy="140" r="5" fill="#d62828"/>
   <!-- NO -> lamp + -->
-  <polyline points="770,328 870,328 870,300" fill="none" stroke="#d62828" stroke-width="3"/>
+  <polyline points="780,338 870,338 870,300" fill="none" stroke="#d62828" stroke-width="3"/>
   <!-- lamp - -> GND -->
-  <polyline points="910,300 910,560 220,560 220,450" fill="none" stroke="#222" stroke-width="3"/>
-  <circle cx="220" cy="450" r="5" fill="#222"/>
+  <polyline points="910,300 910,560 220,560 220,460" fill="none" stroke="#222" stroke-width="3"/>
+  <circle cx="220" cy="460" r="5" fill="#222"/>
 
   <!-- Lamp -->
   <rect x="830" y="190" width="120" height="110" rx="10" fill="#fffbea" stroke="#b7791f" stroke-width="2"/>
@@ -92,14 +91,16 @@
   <text x="890" y="254" text-anchor="middle" font-size="12" fill="#555">~200 mA, 5 V</text>
   <text x="845" y="292" font-size="12" fill="#d62828">L+</text>
   <text x="918" y="292" font-size="12">L−</text>
-  <text x="890" y="545" text-anchor="middle" font-size="12" fill="#555">lamp cable 400 cm, 2×0.5 mm²</text>
+  <text x="760" y="578" text-anchor="middle" font-size="12" fill="#555">lamp cable 400 cm, 2×0.5 mm²</text>
 
   <!-- Legend -->
   <g font-size="12">
-    <line x1="30" y1="590" x2="60" y2="590" stroke="#d62828" stroke-width="4"/><text x="66" y="594">+5V</text>
-    <line x1="120" y1="590" x2="150" y2="590" stroke="#222" stroke-width="4"/><text x="156" y="594">GND</text>
-    <line x1="210" y1="590" x2="240" y2="590" stroke="#2b6cb0" stroke-width="4"/><text x="246" y="594">sensor signal (3.3 V)</text>
-    <line x1="420" y1="590" x2="450" y2="590" stroke="#c05621" stroke-width="4"/><text x="456" y="594">relay control</text>
-    <line x1="580" y1="590" x2="610" y2="590" stroke="#2f855a" stroke-width="3" stroke-dasharray="6 3"/><text x="616" y="594">sensor UART (settings)</text>
+    <line x1="30" y1="605" x2="60" y2="605" stroke="#d62828" stroke-width="4"/><text x="66" y="609">+5V</text>
+    <line x1="110" y1="605" x2="140" y2="605" stroke="#222" stroke-width="4"/><text x="146" y="609">GND</text>
+    <line x1="190" y1="605" x2="220" y2="605" stroke="#e67e22" stroke-width="4"/><text x="226" y="609">3V3</text>
+    <line x1="270" y1="605" x2="300" y2="605" stroke="#2b6cb0" stroke-width="4"/><text x="306" y="609">sensor OUT</text>
+    <line x1="390" y1="605" x2="420" y2="605" stroke="#c05621" stroke-width="4"/><text x="426" y="609">relay control</text>
+    <line x1="520" y1="605" x2="550" y2="605" stroke="#2f855a" stroke-width="3" stroke-dasharray="6 3"/><text x="556" y="609">sensor UART (settings)</text>
+    <text x="720" y="609" fill="#555">Pin numbers = labels on the board</text>
   </g>
 </svg>

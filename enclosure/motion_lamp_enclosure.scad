@@ -1,137 +1,158 @@
-// Motion lamp enclosure (ESP32 + DFRobot C4002 + 1-channel relay)
+// Motion lamp enclosure: YD-RP2040 + DFRobot C4002 radar + 1-channel 3.3 V relay module
 // Parametric OpenSCAD model. All sizes in mm.
 //
-// !!! The board sizes below are ESTIMATES. Measure your boards with a caliper
-// !!! and update the "Boards" section before printing.
-//
-// Render: set PART to "base", "lid" or "both", then F6 and File -> Export -> STL.
-// Command line:
+// Export STL:
 //   openscad -D 'PART="base"' -o base.stl motion_lamp_enclosure.scad
 //   openscad -D 'PART="lid"'  -o lid.stl  motion_lamp_enclosure.scad
 //
 // Layout (top view, lid removed):
 //
-//   +------------------------------------------------+
-//   |  [ ESP32 adapter ]          [ Relay ]          |  <- back wall (keyholes for wall mount)
-//   |                                                |
-//   |  ================ C4002 (on front wall) ====== |  <- front wall with thin radar window
-//   +------------------------------------------------+
-//   left wall: USB slot      right wall: 2 cable holes (power in, lamp out)
+//          back wall (keyholes for wall mounting)
+//   +----------------------------------------+
+//   |     [ relay module, pocket       ]     |
+//   |                                        | -> right wall: 2 cable holes
+//   |[ YD-RP2040, pocket ]                   |    (power in, lamp out)
+//   |      [=== C4002 in slide rails ===]    |
+//   +----------------------------------------+
+//    ^ left wall: USB-C slot   front wall: thin radar window
 //
-// Print: base and lid flat, PLA or PETG, 0.2 mm layers, no supports.
-// Do NOT add metal parts (screws, foil) in front of the radar window.
+// Mounting, no screws on the boards:
+//   * C4002 slides down into two rails on the front wall, antennas facing the
+//     wall, pin row ON TOP (the radar works the same upside down).
+//   * YD-RP2040 drops into a pocket on two support bars (wires are soldered
+//     from the top; nothing under the pin rows). A dab of hot glue holds it.
+//   * Relay module sits in a pocket on 4 small pads. Double-sided tape or glue.
+//
+// Print base and lid flat, PLA or PETG, 0.2 mm layers, no supports.
+// Keep metal (screws, foil) away from the radar window.
 
 PART = "both";   // "base", "lid", "both"
 
-/* ---------- Boards (measure and correct!) ---------- */
+/* ---------- Boards (measured by Mike unless marked) ---------- */
 
-// ESP32 screw-terminal adapter (Lonely Binary)
-esp_l = 70;   esp_w = 55;          // board outline
-esp_holes = [[3.5, 3.5], [66.5, 3.5], [3.5, 51.5], [66.5, 51.5]]; // hole centres from board corner
-esp_usb_y = 27.5;                  // USB connector centre along the board width (esp_w side)
-esp_usb_z = 4;                     // USB centre height above the board's top surface... approx
+// YD-RP2040: 53 x 23, 5 mm tall with components, USB-C on a short side
+rp_l = 53;  rp_w = 23;  rp_h = 5;
 
-// Relay module (Songle SRD-05VDC-SL-C, 1 channel, optocoupler)
-rel_l = 50;   rel_w = 26;
-rel_holes = [[3, 3], [47, 3], [3, 23], [47, 23]];
-rel_h = 19;                        // tallest part (relay cube) above the board
+// DFRobot C4002: 30 x 25 x 3 (3 = PCB + parts on the back)
+sen_l = 30;  sen_h = 25;  sen_t = 3;  sen_pcb = 1.6;
 
-// DFRobot C4002 radar
-sen_l = 30;   sen_w = 30;          // board outline (l = along front wall, w = height)
-sen_holes = [[2.5, 2.5], [27.5, 2.5]]; // the two mounting holes at the pin edge
-sen_t = 1.6;                       // PCB thickness
+// Relay module (Teyleten 3 V, SRD-03VDC-SL-C). NOT MEASURED YET - estimate!
+rel_l = 56;  rel_w = 22;  rel_h = 19;
 
 /* ---------- Enclosure ---------- */
 
-wall      = 2.4;    // side walls
-floor_t   = 2.4;    // base floor
-lid_t     = 2.4;    // lid plate
-window_t  = 1.2;    // thinned front wall in front of the radar (plastic only!)
-gap       = 4;      // clearance between boards and walls
-inner_h   = 34;     // inner height (relay 19 + standoff 5 + wires)
-standoff_h = 5;
-standoff_d = 6;
-screw_hole = 2.5;   // for M3 self-tapping screws (or M2.5 screws)
-corner_boss = 8;    // lid screw bosses in corners
-lid_screw   = 3.4;  // clearance hole in lid for M3
-cable_d    = 6.5;   // cable holes (2x0.5 mm2 cable ~5-6 mm)
-usb_w = 13; usb_h = 8;   // USB slot
+wall      = 2.4;
+floor_t   = 2.0;
+lid_t     = 2.0;
+window_t  = 1.2;    // front wall thickness in front of the radar (plastic only!)
+fit       = 0.6;    // clearance around boards in pockets
+inner_h   = 34;     // radar 25 + stop 2 + room for wires on its top pins
+corner_boss = 8;    // lid screw bosses (M3 self-tapping, 2.5 mm pilot hole)
+screw_hole  = 2.5;
+lid_screw   = 3.4;
+cable_d     = 6.5;  // 2 x 0.5 mm2 cable, ~5-6 mm
+usb_w = 13; usb_h = 8;
 keyhole_big = 8; keyhole_small = 4; keyhole_len = 8;
+rp_lift   = 4;      // RP2040 board raised on bars so solder joints/wires clear the floor
+rel_lift  = 3;      // relay module pads
 
 $fn = 40;
 
-// Inner footprint: ESP32 + relay side by side, radar along the front wall.
-edge = corner_boss + 1;   // keep boards clear of the corner bosses
-inner_l = edge + esp_l + gap + rel_l + edge;
-sen_zone = 12;   // depth reserved behind the front wall for the radar + its wires
-inner_w = sen_zone + gap + max(esp_w, rel_w) + edge;
+edge     = corner_boss + 2;          // keep pockets clear of the corner bosses
+sen_zone = 8;                        // radar + rails depth behind the front wall
+
+inner_l = max(edge + rel_l + fit*2 + edge, 2 + rp_l + fit*2 + 20, sen_l + 30);
+inner_w = sen_zone + 2 + (rp_w + fit*2) + 4 + (rel_w + fit*2) + 3;
 
 outer_l = inner_l + 2*wall;
 outer_w = inner_w + 2*wall;
 outer_h = floor_t + inner_h;
 
+// positions inside the cavity (origin = inner front-left corner on the floor)
+sen_x = (inner_l - sen_l) / 2;
+rp_pos  = [1.5, sen_zone + 2];                                   // USB end against the left wall
+rel_pos = [(inner_l - rel_l - fit*2) / 2, rp_pos[1] + rp_w + fit*2 + 4];
+
 module rounded_box(l, w, h, r=3) {
   hull() for (x=[r, l-r], y=[r, w-r]) translate([x, y, 0]) cylinder(r=r, h=h);
 }
 
-module standoffs(holes, h) {
-  for (p = holes) translate([p[0], p[1], 0]) difference() {
-    cylinder(d=standoff_d, h=h);
-    translate([0, 0, 0.6]) cylinder(d=screw_hole, h=h);
-  }
+// low fence around a pocket (corners only, so wires can leave anywhere)
+module corner_fence(l, w, h, leg=6, t=1.2) {
+  for (c = [[0,0,0], [l,0,90], [l,w,180], [0,w,270]])
+    translate([c[0], c[1], 0]) rotate([0, 0, c[2]])
+      translate([-t, -t, 0]) union() { cube([leg + t, t, h]); cube([t, leg + t, h]); }
 }
 
-// Board positions (inside coordinates, origin = inner corner at front-left, on the floor)
-esp_pos = [edge, sen_zone + gap];
-rel_pos = [edge + esp_l + gap, sen_zone + gap];
-sen_x   = (inner_l - sen_l) / 2;           // radar centred along the front wall
-sen_z   = (inner_h - sen_w) / 2 + 2;       // radar centred vertically
+module rp2040_mount() {
+  pl = rp_l + fit*2; pw = rp_w + fit*2;
+  // two bars across the middle of the board (pin rows stay free)
+  for (x = [pl*0.25, pl*0.7])
+    translate([x - 2, pw/2 - 7, 0]) cube([4, 14, rp_lift]);
+  corner_fence(pl, pw, rp_lift + 2.5);
+}
+
+module relay_mount() {
+  pl = rel_l + fit*2; pw = rel_w + fit*2;
+  for (x = [4, pl - 4], y = [4, pw - 4]) translate([x, y, 0]) cylinder(d=5, h=rel_lift);
+  corner_fence(pl, pw, rel_lift + 3);
+}
+
+module radar_rails() {
+  // two vertical rails with a groove for the PCB; antenna face ~1 mm from the window
+  g0 = 0.8;                  // gap between inner wall face and PCB front
+  g1 = g0 + sen_pcb + 0.4;   // groove back face
+  for (side = [0, 1]) {
+    x = side == 0 ? sen_x - 3 : sen_x + sen_l - 2;
+    translate([x, 0, 0]) difference() {
+      cube([5, g1 + 2, sen_h + 2]);
+      // groove (2 mm into the board edge)
+      translate([side == 0 ? 3 - 0.3 : -0.3, g0, 2]) cube([2.6, sen_pcb + 0.4, sen_h + 5]);
+      // clearance for parts on the back of the PCB
+      translate([side == 0 ? 4 : -1, g1 - 0.01, 2]) cube([2, 3, sen_h + 5]);
+    }
+  }
+  // bottom stop the board rests on
+  translate([sen_x - 3, 0, 0]) cube([sen_l + 6, g0 + sen_pcb + 0.4, 2]);
+}
+
+module keyhole() {
+  cylinder(d=keyhole_big, h=wall + 1);
+  translate([0, -keyhole_len, 0]) cylinder(d=keyhole_small, h=wall + 1);
+  translate([-keyhole_small/2, -keyhole_len, 0]) cube([keyhole_small, keyhole_len, wall + 1]);
+}
 
 module base() {
   difference() {
     rounded_box(outer_l, outer_w, outer_h);
-
-    // cavity
     translate([wall, wall, floor_t]) cube([inner_l, inner_w, inner_h + 1]);
 
-    // radar window: thin the front wall to window_t
-    translate([wall + sen_x - 2, window_t, floor_t + sen_z - 2])
-      cube([sen_l + 4, wall, sen_w + 4]);
+    // radar window: front wall thinned to window_t
+    translate([wall + sen_x, window_t, floor_t + 2])
+      cube([sen_l, wall, sen_h]);
 
-    // USB slot on the left wall, in line with the ESP32 USB connector
-    translate([-1, wall + esp_pos[1] + esp_usb_y - usb_w/2, floor_t + standoff_h + esp_usb_z - usb_h/2])
+    // USB-C slot, left wall, in line with the RP2040
+    translate([-1, wall + rp_pos[1] + fit + rp_w/2 - usb_w/2,
+               floor_t + rp_lift + 1.6 + 1.6 - usb_h/2])
       cube([wall + 2, usb_w, usb_h]);
 
-    // two cable holes on the right wall (power in, lamp out)
-    for (dy = [-9, 9])
-      translate([outer_l - wall - 1, wall + sen_zone + gap + rel_w/2 + 10 + dy, floor_t + 10])
+    // two cable holes, right wall, at the relay
+    for (dy = [-7, 7])
+      translate([outer_l - wall - 1, wall + rel_pos[1] + (rel_w + fit*2)/2 + dy, floor_t + rel_lift + 8])
         rotate([0, 90, 0]) cylinder(d=cable_d, h=wall + 2);
 
-    // keyholes in the back for wall mounting
-    for (x = [outer_l*0.25, outer_l*0.75])
+    // keyholes in the back wall
+    for (x = [outer_l*0.3, outer_l*0.7])
       translate([x, outer_w - wall - 0.01, outer_h*0.6]) rotate([-90, 0, 0]) keyhole();
   }
 
-  // ESP32 standoffs
-  translate([wall + esp_pos[0], wall + esp_pos[1], floor_t]) standoffs(esp_holes, standoff_h);
-  // relay standoffs
-  translate([wall + rel_pos[0], wall + rel_pos[1], floor_t]) standoffs(rel_holes, standoff_h);
+  translate([wall, wall, floor_t]) {
+    radar_rails();
+    translate([rp_pos[0], rp_pos[1], 0]) rp2040_mount();
+    translate([rel_pos[0], rel_pos[1], 0]) relay_mount();
+  }
 
-  // radar: two screw bosses sticking out of the front wall, board faces the window
-  for (p = sen_holes)
-    translate([wall + sen_x + p[0], wall, floor_t + sen_z + p[1]])
-      rotate([-90, 0, 0]) difference() {
-        cylinder(d=standoff_d, h=3);
-        translate([0, 0, -0.1]) cylinder(d=screw_hole - 0.5, h=4);
-      }
-  // radar: top ledge that holds the upper edge of the board against the wall
-  translate([wall + sen_x, wall, floor_t + sen_z + sen_w + 0.4])
-    difference() {
-      cube([sen_l, 3 + sen_t + 2, 2]);
-      translate([-1, 3, -1]) cube([sen_l + 2, sen_t + 0.4, 4]);
-    }
-
-  // corner bosses for lid screws
+  // corner bosses for the lid screws
   for (x=[wall + corner_boss/2, outer_l - wall - corner_boss/2],
        y=[wall + corner_boss/2, outer_w - wall - corner_boss/2])
     translate([x, y, floor_t]) difference() {
@@ -140,26 +161,17 @@ module base() {
     }
 }
 
-module keyhole() {
-  // cut through the back wall: round head entry + slot above it
-  cylinder(d=keyhole_big, h=wall + 1);
-  translate([0, -keyhole_len, 0]) cylinder(d=keyhole_small, h=wall + 1);
-  translate([-keyhole_small/2, -keyhole_len, 0]) cube([keyhole_small, keyhole_len, wall + 1]);
-}
-
 module lid() {
   difference() {
     union() {
       rounded_box(outer_l, outer_w, lid_t);
       // lip that fits inside the base
-      translate([wall + 0.3, wall + 0.3, lid_t])
-        difference() {
-          cube([inner_l - 0.6, inner_w - 0.6, 3]);
-          translate([1.6, 1.6, -1]) cube([inner_l - 0.6 - 3.2, inner_w - 0.6 - 3.2, 5]);
-          // cut lip around corner bosses
-          for (x=[0, inner_l - 0.6 - corner_boss - 1], y=[0, inner_w - 0.6 - corner_boss - 1])
-            translate([x - 0.5, y - 0.5, -1]) cube([corner_boss + 2, corner_boss + 2, 5]);
-        }
+      translate([wall + 0.3, wall + 0.3, lid_t]) difference() {
+        cube([inner_l - 0.6, inner_w - 0.6, 3]);
+        translate([1.6, 1.6, -1]) cube([inner_l - 3.8, inner_w - 3.8, 5]);
+        for (x=[0, inner_l - 0.6 - corner_boss - 1], y=[0, inner_w - 0.6 - corner_boss - 1])
+          translate([x - 0.5, y - 0.5, -1]) cube([corner_boss + 2, corner_boss + 2, 5]);
+      }
     }
     for (x=[wall + corner_boss/2, outer_l - wall - corner_boss/2],
          y=[wall + corner_boss/2, outer_w - wall - corner_boss/2])
