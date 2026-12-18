@@ -1,7 +1,5 @@
 # Motion Lamp
 
-[Русская версия](README.ru.md)
-
 A lamp that turns on when someone is in the room and turns off when nobody is there.
 
 Presence is detected by a **DFRobot C4002** mmWave radar. Unlike a regular PIR sensor, it also detects a person who is sitting still (for example, at a desk), so the lamp stays on while you are in the room. A **YD-RP2040** board (Raspberry Pi RP2040) reads the sensor and switches a 5 V LED lamp through a **relay**.
@@ -126,8 +124,7 @@ With `DEBUG` on, Serial Monitor prints the sensor state whenever it changes, for
 firmware/motion_lamp/motion_lamp.ino   Arduino IDE firmware
 enclosure/                             3D-printable enclosure (STL + OpenSCAD)
 docs/wiring.svg                        wiring diagram
-README.md                              this file (English)
-README.ru.md                           Russian version
+README.md                              this file
 LICENSE                                MIT license
 ```
 

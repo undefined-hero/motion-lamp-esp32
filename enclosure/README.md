@@ -1,4 +1,4 @@
-# Enclosure / Корпус
+# Enclosure
 
 Flat wall-mount enclosure for the YD-RP2040, the 3.3 V relay module and the C4002 radar.
 The base is screwed to the wall, the lid faces the room, and all boards lie flat,
@@ -28,6 +28,3 @@ openscad -D 'PART="base"' -o base.stl motion_lamp_enclosure.scad
 openscad -D 'PART="lid"'  -o lid.stl  motion_lamp_enclosure.scad
 ```
 
----
-
-Плоский настенный корпус **107 × 71 × 26 мм**: основание прикручивается к стене двумя винтами с потайной головкой, крышка смотрит в комнату, все платы лежат плашмя. Радар ставится на 4 стойки **антеннами к крышке**, его прижимают рёбра на крышке. RP2040 кладётся в гнездо разъёмом USB-C к прорези слева, реле крепится на двусторонний скотч. Кабели выходят снизу. **Размер реле (56 × 22 × 19 мм) примерный**, и от его высоты зависит толщина корпуса: когда реле придёт, измерь его, поправь `rel_l` / `rel_w` / `rel_h` в начале файла `.scad` и экспортируй STL заново.
