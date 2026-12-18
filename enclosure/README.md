@@ -1,23 +1,27 @@
 # Enclosure / Корпус
 
-3D-printable enclosure for the YD-RP2040, the 3.3 V relay module and the C4002 radar.
+Flat wall-mount enclosure for the YD-RP2040, the 3.3 V relay module and the C4002 radar.
+The base is screwed to the wall, the lid faces the room, and all boards lie flat,
+so the box sticks out only **~26 mm** from the wall.
 
-![Preview](preview_base.png)
+![Base](preview_base.png)
 
 | File | What |
 |---|---|
-| `base.stl` | Box: radar rails + thin window in the front wall, RP2040 pocket, relay pocket, USB-C slot (left), 2 cable holes (right), wall-mount keyholes (back) |
-| `lid.stl` | Lid, 4 × M3 countersunk self-tapping screws |
+| `base.stl` | Base: 2 countersunk holes for the wall, RP2040 pocket, relay pocket, radar posts, USB-C slot (left), 2 cable holes (bottom) |
+| `lid.stl` | Lid: 1.2 mm radar window, 2 ribs that hold the radar, 4 × M3 countersunk self-tapping screws |
 | `motion_lamp_enclosure.scad` | Parametric OpenSCAD source |
 
-Outer size: **82 × 69 × 38 mm**. Print flat, PLA/PETG, 0.2 mm layers, no supports.
+Outer size: **107 × 71 × 26 mm**. Print flat (lid with its outer face down), PLA/PETG, 0.2 mm layers, no supports.
 
 Assembly:
-- **C4002**: slide it down into the rails on the front wall, antennas facing the wall, **pin row on top**. The radar works the same upside down.
-- **YD-RP2040**: drop it into its pocket, USB-C towards the slot. A dab of hot glue keeps it in place.
-- **Relay**: put it in its pocket on the 4 pads, double-sided tape or hot glue.
+1. Screw the base to the wall with 2 countersunk screws (3–3.5 mm), cable holes pointing down.
+2. **C4002**: put it on the 4 corner posts, **antennas facing the lid** (towards the room). The lid ribs hold it.
+3. **YD-RP2040**: into its pocket, USB-C towards the slot in the left wall. A dab of hot glue.
+4. **Relay**: into its pocket, double-sided tape or hot glue.
+5. Lid on, 4 × M3 screws.
 
-⚠️ The relay module size (56 × 22 mm) is an **estimate**. Measure the module when it arrives, change `rel_l` / `rel_w` at the top of the `.scad` file and export again:
+⚠️ The relay module size (56 × 22 × 19 mm) is an **estimate**, and its height sets the depth of the box. Measure the module when it arrives, change `rel_l` / `rel_w` / `rel_h` at the top of the `.scad` file and export again:
 
 ```
 openscad -D 'PART="base"' -o base.stl motion_lamp_enclosure.scad
@@ -26,4 +30,4 @@ openscad -D 'PART="lid"'  -o lid.stl  motion_lamp_enclosure.scad
 
 ---
 
-Внешний размер **82 × 69 × 38 мм**. Радар вставляется в направляющие на передней стенке антеннами к стенке, **пинами вверх**. RP2040 кладётся в гнездо разъёмом USB-C к прорези, реле ставится на 4 площадки (двусторонний скотч или термоклей). **Размер модуля реле (56 × 22 мм) примерный**: когда он придёт, измерь его, поправь `rel_l` / `rel_w` в начале файла `.scad` и экспортируй STL заново. Металла перед окном радара быть не должно.
+Плоский настенный корпус **107 × 71 × 26 мм**: основание прикручивается к стене двумя винтами с потайной головкой, крышка смотрит в комнату, все платы лежат плашмя. Радар ставится на 4 стойки **антеннами к крышке**, его прижимают рёбра на крышке. RP2040 кладётся в гнездо разъёмом USB-C к прорези слева, реле крепится на двусторонний скотч. Кабели выходят снизу. **Размер реле (56 × 22 × 19 мм) примерный**, и от его высоты зависит толщина корпуса: когда реле придёт, измерь его, поправь `rel_l` / `rel_w` / `rel_h` в начале файла `.scad` и экспортируй STL заново.
