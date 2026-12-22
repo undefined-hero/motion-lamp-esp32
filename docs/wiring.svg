@@ -27,11 +27,11 @@
   <rect x="280" y="180" width="150" height="130" rx="10" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="2"/>
   <text x="355" y="206" text-anchor="middle" font-weight="bold">C4002</text>
   <text x="355" y="224" text-anchor="middle" font-size="12" fill="#555">mmWave (SEN0691)</text>
-  <text x="290" y="252" font-size="12">VIN</text>
-  <text x="290" y="272" font-size="12">GND</text>
-  <text x="398" y="252" font-size="12">OUT</text>
-  <text x="404" y="276" font-size="12">TX</text>
-  <text x="404" y="298" font-size="12">RX</text>
+  <text x="290" y="252" font-size="12">VIN <tspan fill="#d62828">red</tspan></text>
+  <text x="290" y="272" font-size="12">GND <tspan fill="#222">black</tspan></text>
+  <text x="418" y="252" font-size="12" text-anchor="end"><tspan fill="#b7950b">yellow</tspan> OUT</text>
+  <text x="418" y="276" font-size="12" text-anchor="end"><tspan fill="#1f5fbf">blue</tspan> TX</text>
+  <text x="418" y="298" font-size="12" text-anchor="end"><tspan fill="#2f855a">green</tspan> RX</text>
   <polyline points="310,180 310,140" fill="none" stroke="#d62828" stroke-width="3"/>
   <circle cx="310" cy="140" r="5" fill="#d62828"/>
   <polyline points="300,310 300,460" fill="none" stroke="#222" stroke-width="3"/>
