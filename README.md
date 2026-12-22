@@ -80,6 +80,11 @@ If you don't connect TX/RX, set `USE_SENSOR_UART` to `false`: the lamp still wor
 
 ## Flashing
 
+**Quickest way (no Arduino IDE):** hold **BOOT**, plug in USB, release BOOT. The board shows up as a USB drive **RPI-RP2**. Copy [`firmware/motion_lamp.uf2`](firmware/motion_lamp.uf2) onto it. The board restarts with the firmware (default settings from this README). Works on Windows, macOS and Linux.
+
+To change settings, build it yourself in Arduino IDE:
+
+
 1. **First upload only:** hold the **BOOT** button on the board, plug in USB, release BOOT. The board shows up as a USB drive (RPI-RP2). After that, Arduino IDE uploads by itself.
 2. Open `firmware/motion_lamp/motion_lamp.ino` and click **Upload**. On the very first upload choose the **UF2 Board** port; afterwards a normal serial port (`/dev/ttyACM0` on Linux) appears.
 3. Open **Tools → Serial Monitor** (115200 baud) to see `lamp ON` / `lamp OFF` and `Sensor: ...` messages.
@@ -129,6 +134,7 @@ With `DEBUG` on, Serial Monitor prints the sensor state whenever it changes, for
 
 ```
 firmware/motion_lamp/motion_lamp.ino   Arduino IDE firmware
+firmware/motion_lamp.uf2               ready-built firmware for YD-RP2040 (drag and drop)
 enclosure/                             3D-printable enclosure (STL + OpenSCAD)
 docs/wiring.svg                        wiring diagram
 README.md                              this file
