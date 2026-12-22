@@ -15,9 +15,9 @@
  *   C4002 TX   (blue)   -> 5   (RP2040 UART1 RX)   for sensor settings
  *   C4002 RX   (green)  -> 4   (RP2040 UART1 TX)   for sensor settings
  *   Relay IN   -> 3   (output)
- *   C4002 VIN  (red) -> 5V,  C4002 GND (black) -> GND
+ *   C4002 VIN  (red) -> Vout (VBUS),  C4002 GND (black) -> GND
  *   Relay VCC -> 3V3,  Relay COM -> 5V
- *   Power supply 5V -> board "Vin (VSYS)". All GND together.
+ *   Power supply 5V -> board "Vout (VBUS)". All GND together.
  *
  * RP2040 GPIOs are 3.3 V only. Never connect 5 V to a GPIO pin.
  */

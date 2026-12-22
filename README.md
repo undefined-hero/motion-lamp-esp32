@@ -29,7 +29,7 @@ Pin numbers are the labels printed on the YD-RP2040 (GP2 = "2", and so on).
 
 | From | To |
 |---|---|
-| PSU +5V | RP2040 **Vin (VSYS)** |
+| PSU +5V | RP2040 **Vout (VBUS)** |
 | PSU GND | RP2040 **GND** |
 | Relay **VCC** | RP2040 **3V3** |
 | Relay **GND** | GND |
@@ -44,13 +44,13 @@ All grounds are connected together (common ground).
 
 | C4002 pin | Wire colour | YD-RP2040 |
 |---|---|---|
-| **VIN** | red | +5V of the power supply (see note) |
+| **VIN** | red | **Vout (VBUS)** |
 | **GND** | black | GND |
 | **RX** | green | **4** (UART1 TX) |
 | **TX** | blue | **5** (UART1 RX) |
 | **OUT** | yellow | **2** |
 
-Note on the red wire: in the finished lamp, take 5 V straight from the power supply (the same +5V that feeds Vin/VSYS). For a quick test powered only over USB, the board's VBUS pin also gives 5 V.
+The power supply also goes to **Vout (VBUS)**, so the radar gets 5 V both from the power supply and when the board is powered over USB for testing. Don't use Vin (VSYS) for the supply: the board has a diode from VBUS to VSYS, so 5 V on VSYS would not reach VBUS and the radar.
 
 > ⚠️ Unplug the 5 V power supply while the board is connected to the computer over USB, so the two 5 V sources don't feed into each other.
 

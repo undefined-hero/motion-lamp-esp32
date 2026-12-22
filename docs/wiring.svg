@@ -45,14 +45,14 @@
   <text x="480" y="318" font-size="12">4 (TX)</text>
   <text x="590" y="272" font-size="12">3</text>
   <text x="574" y="318" font-size="12">3V3</text>
-  <text x="480" y="392" font-size="12">Vin</text>
+  <text x="480" y="392" font-size="12">VBUS</text>
   <text x="572" y="392" font-size="12">GND</text>
   <!-- sensor OUT -> 2 -->
   <polyline points="430,248 450,248 450,268 470,268" fill="none" stroke="#2b6cb0" stroke-width="3"/>
   <!-- sensor TX -> 5, RX -> 4 (UART) -->
   <polyline points="430,272 444,272 444,292 470,292" fill="none" stroke="#2f855a" stroke-width="2.5" stroke-dasharray="6 3"/>
   <polyline points="430,294 438,294 438,314 470,314" fill="none" stroke="#2f855a" stroke-width="2.5" stroke-dasharray="6 3"/>
-  <!-- Vin from 5V -->
+  <!-- VBUS from 5V -->
   <polyline points="490,410 490,430 230,430 230,140" fill="none" stroke="#d62828" stroke-width="3"/>
   <circle cx="230" cy="140" r="5" fill="#d62828"/>
   <!-- GND -->
