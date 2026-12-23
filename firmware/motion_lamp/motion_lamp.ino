@@ -1,5 +1,5 @@
 /*
- * Motion lamp: YD-RP2040 + DFRobot C4002 mmWave presence sensor + 3.3 V relay.
+ * Motion lamp: YD-RP2040 + DFRobot C4002 mmWave presence sensor + 5 V relay module (CW-025).
  *
  * The lamp is on while the sensor reports presence and off otherwise.
  *
@@ -14,10 +14,11 @@
  *   C4002 OUT  (yellow) -> 2   (input)
  *   C4002 TX   (blue)   -> 5   (RP2040 UART1 RX)   for sensor settings
  *   C4002 RX   (green)  -> 4   (RP2040 UART1 TX)   for sensor settings
- *   Relay IN   -> 3   (output)
+ *   Relay IN   (white)  -> 3   (output)
  *   C4002 VIN  (red) -> Vout (VBUS),  C4002 GND (black) -> GND
- *   Relay VCC -> 3V3,  Relay COM -> 5V
- *   Power supply 5V -> board "Vout (VBUS)". All GND together.
+ *   Relay DC+ (red) -> Vout (VBUS),  DC- (black) -> GND
+ *   Relay COM (red) -> Vout (VBUS),  NO (red) -> lamp +,  lamp - -> GND
+ *   Power: board USB-C only. All GND together.
  *
  * RP2040 GPIOs are 3.3 V only. Never connect 5 V to a GPIO pin.
  */
@@ -29,7 +30,7 @@ const int SENSOR_TX  = 4;   // RP2040 TX -> C4002 RX  (UART1 TX: 4, 8, 20)
 const int SENSOR_RX  = 5;   // RP2040 RX <- C4002 TX  (UART1 RX: 5, 9, 21)
 
 // ---- Relay polarity ----
-// The Teyleten 3 V relay module switches ON when IN is HIGH -> false.
+// The CW-025 relay module with its H/L jumper on H switches ON when IN is HIGH -> false.
 // Modules that switch ON when IN is LOW (jumper on "L") -> true.
 // If the lamp behaves inverted (on when nobody is there), flip this value.
 const bool RELAY_ACTIVE_LOW = false;

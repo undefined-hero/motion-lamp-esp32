@@ -13,34 +13,39 @@ Presence is detected by a **DFRobot C4002** mmWave radar. Unlike a regular PIR s
 | Part | Description |
 |---|---|
 | Controller | VCC-GND Studio **YD-RP2040** (53 × 23 mm, USB-C) |
-| Sensor | DFRobot C4002 mmWave presence radar (SEN0691), 30 × 25 mm |
-| Relay | 1-channel **3 V / 3.3 V** relay module, Songle SRD-03VDC-SL-C, optocoupler, high-level trigger: [Teyleten Robot, pack of 5 (Amazon)](https://www.amazon.com/dp/B07XGZSYJV). VCC goes to **3V3**, not 5V |
-| Power supply | 5 V, 2 A |
+| Sensor | DFRobot C4002 mmWave presence radar (SEN0691), 26.3 × 22.2 mm |
+| Relay | 1-channel **5 V** relay module **CW-025** (red board, Songle SRD-05VDC-SL-C, optocoupler, screw terminals, H/L trigger jumper set to **H**), 50.1 × 26.2 mm |
+| Power | 5 V USB-C power adapter into the board's USB-C (the only power input) |
 | Lamp | 2 LED strips (18 white LEDs, 150 Ω resistors), ~200 mA at 5 V |
-| Power cable | 200 cm, 2×0.5 mm² |
 | Lamp cable | 400 cm, 2×0.5 mm² (20 AWG), stranded, red/black |
 | Enclosure | 3D-printed, see [`enclosure/`](enclosure/) |
 
-No step-down converter is needed: everything runs from a single 5 V supply.
+No separate power supply or step-down converter is needed: everything runs from the 5 V of the board's USB-C (VBUS).
 
 ## Wiring
 
 Pin numbers are the labels printed on the YD-RP2040 (GP2 = "2", and so on).
 
-| From | To |
-|---|---|
-| PSU +5V | RP2040 **Vout (VBUS)** |
-| PSU GND | RP2040 **GND** |
-| Relay **VCC** | RP2040 **3V3** |
-| Relay **GND** | GND |
-| Relay **IN** | RP2040 **3** |
-| Relay **COM** | +5V |
-| Relay **NO** | Lamp **L+** (red wire) |
-| Lamp **L−** (black wire) | GND |
+Everything is powered from the board's USB-C. 5 V is taken from the **Vout (VBUS)** pin, which is the USB 5 V.
 
-All grounds are connected together (common ground).
+### Relay module (CW-025)
 
-### Radar cable (C4002)
+| Relay terminal | Wire colour | Goes to |
+|---|---|---|
+| **DC+** | red | RP2040 **Vout (VBUS)** |
+| **DC−** | black | RP2040 **GND** |
+| **IN** | white | RP2040 **3** |
+| **COM** | red | RP2040 **Vout (VBUS)** |
+| **NO** | red | Lamp **+** |
+| **NC** | — | not used |
+
+Lamp **−** goes straight to **GND** (it does not pass through the relay).
+
+The H/L jumper on the relay must be on **H**: the relay switches on when IN is HIGH, which matches `RELAY_ACTIVE_LOW = false` in the firmware.
+
+> ⚠️ **3.3 V trigger.** The RP2040 drives IN with 3.3 V. This works with the CW-025 used here, but listings for similar modules ask for at least 4.5 V on IN for a HIGH trigger, so another module of this type may not switch reliably. If the relay doesn't click, use a 3 V relay module or a logic-level MOSFET instead.
+
+### Radar (C4002)
 
 | C4002 pin | Wire colour | YD-RP2040 |
 |---|---|---|
@@ -50,9 +55,7 @@ All grounds are connected together (common ground).
 | **TX** | blue | **5** (UART1 RX) |
 | **OUT** | yellow | **2** |
 
-The power supply also goes to **Vout (VBUS)**, so the radar gets 5 V both from the power supply and when the board is powered over USB for testing. Don't use Vin (VSYS) for the supply: the board has a diode from VBUS to VSYS, so 5 V on VSYS would not reach VBUS and the radar.
-
-> ⚠️ Unplug the 5 V power supply while the board is connected to the computer over USB, so the two 5 V sources don't feed into each other.
+All grounds are connected together (common ground). Don't feed 5 V into Vin (VSYS): the board has a diode from VBUS to VSYS, so 5 V on VSYS would not reach VBUS, the radar and the relay.
 
 ## Installing Arduino IDE and RP2040 support
 
@@ -98,7 +101,7 @@ On Linux, if the port can't be opened, add yourself to the `dialout` group: `sud
 | `SENSOR_PIN` | `2` | Input from the sensor OUT pin |
 | `RELAY_PIN` | `3` | Output to the relay IN pin |
 | `SENSOR_TX` / `SENSOR_RX` | `4` / `5` | UART1 pins to the sensor (other UART1 options: 8/9, 20/21) |
-| `RELAY_ACTIVE_LOW` | `false` | Relay polarity. The Teyleten module switches on HIGH. Flip it if the lamp is inverted |
+| `RELAY_ACTIVE_LOW` | `false` | Relay polarity. The CW-025 with its jumper on H switches on HIGH. Flip it if the lamp is inverted |
 | `OFF_DELAY_MS` | `0` | Extra milliseconds the lamp stays on after the sensor OUT goes low |
 | `USE_SENSOR_UART` | `true` | Send the settings below to the sensor on every boot (needs TX/RX wires) |
 | `SENSOR_RANGE_MIN_CM` / `SENSOR_RANGE_MAX_CM` | `30` / `400` | Detection range, cm (up to 1100) |
@@ -126,7 +129,7 @@ With `DEBUG` on, Serial Monitor prints the sensor state whenever it changes, for
   - Keep metal out of its view (metal enclosure, foil, lid).
   - Point the sensor at the part of the room where people usually are.
   - The distances reported by the DFRobot library are wrong on 32-bit boards, so the firmware only prints the state (motion / presence / no target).
-- **Current:** lamp ~200 mA, RP2040 ~30 mA, sensor ~100 mA, relay coil ~120 mA from the board's 3V3. A 5 V 2 A supply has plenty of headroom.
+- **Current:** lamp ~200 mA, RP2040 ~30 mA, sensor ~100 mA, relay coil ~70 mA, all from USB 5 V: about 400 mA in total. Use a USB power adapter rated 1 A or more; a computer's USB 2.0 port gives only 500 mA.
 - **Wires:** 0.5 mm² is enough for both the 200 cm power cable and the 400 cm lamp cable. The voltage drop at 200 mA over 4 m of cable is about 0.03 V.
 - The relay here switches only 5 V DC. If you ever want to control a 230 V lamp, you need proper isolation and careful assembly; that is a different design.
 
