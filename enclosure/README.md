@@ -1,30 +1,59 @@
 # Enclosure
 
-Flat wall-mount enclosure for the YD-RP2040, the 3.3 V relay module and the C4002 radar.
-The base is screwed to the wall, the lid faces the room, and all boards lie flat,
-so the box sticks out only **~26 mm** from the wall.
+Wall-mount enclosure for the YD-RP2040, a CW-025 relay module and the C4002 radar.
+A flat back plate is screwed to the wall and carries all the boards. The rounded case
+closes over it and is held by four screws in its long sides, so the front has no screws.
 
-![Base](preview_base.png)
+![Case](preview_closed.png)
+![Back plate with the boards](preview_open.png)
 
 | File | What |
 |---|---|
-| `base.stl` | Base: 2 countersunk holes for the wall, RP2040 pocket, relay pocket, radar posts, USB-C slot (left), 2 cable holes (bottom) |
-| `lid.stl` | Lid: 1.2 mm radar window, 2 ribs that hold the radar, 4 × M3 countersunk self-tapping screws |
-| `motion_lamp_enclosure.scad` | Parametric OpenSCAD source |
+| `back_plate.stl` | Back plate: 2 countersunk wall holes, relay posts, RP2040 holder, radar posts, hot-glue cradle for the lamp cable |
+| `case.stl` | Case: USB-C window, slot for the lamp cable, thicker plate in front of the radar |
+| `enclosure.3mf` | Both parts laid out for printing, with print settings |
+| `enclosure.step` | Editable CAD model of the whole assembly, with simplified boards and screws |
 
-Outer size: **107 × 71 × 26 mm**. Print flat (lid with its outer face down), PLA/PETG, 0.2 mm layers, no supports.
+Outer size: **149.3 × 36.8 × 31.5 mm** (31.5 mm is the depth from the wall).
+Seen from the room, USB-C is on the **right** and the lamp cable leaves on the **left**.
 
-Assembly:
-1. Screw the base to the wall with 2 countersunk screws (3–3.5 mm), cable holes pointing down.
-2. **C4002**: put it on the 4 corner posts, **antennas facing the lid** (towards the room). The lid ribs hold it.
-3. **YD-RP2040**: into its pocket, USB-C towards the slot in the left wall. A dab of hot glue.
-4. **Relay**: into its pocket, double-sided tape or hot glue.
-5. Lid on, 4 × M3 screws.
+## What it fits
 
-⚠️ The relay module size (56 × 22 × 19 mm) is an **estimate**, and its height sets the depth of the box. Measure the module when it arrives, change `rel_l` / `rel_w` / `rel_h` at the top of the `.scad` file and export again:
+| Part | Size, mm |
+|---|---|
+| YD-RP2040 | 53.6 × 23 × 10 with wires soldered on |
+| Relay module CW-025 (red board, screw terminals) | 50.1 × 26.2 × 20 including the pins underneath |
+| C4002 radar | 26.3 × 22.2 × 8 with wires soldered on |
+| Lamp cable | 6 mm diameter |
+| USB-C plug | plastic shell up to about 13 × 7 mm (the window is 13.6 × 7.6 mm) |
 
-```
-openscad -D 'PART="base"' -o base.stl motion_lamp_enclosure.scad
-openscad -D 'PART="lid"'  -o lid.stl  motion_lamp_enclosure.scad
-```
+Other relay modules have different sizes and hole positions, so check yours before printing.
+The relay posts are 44.25 × 20.25 mm apart, which suits boards with 44–44.5 × 20–20.5 mm hole spacing.
+Power comes in only through USB-C. There is no second cable hole.
 
+## Printing
+
+PETG or PLA, 0.2 mm layers, no supports, about 61 g in total.
+
+- **Back plate:** flat side down, 25% infill.
+- **Case:** front face down, **100% infill**, so the plastic in front of the radar is solid.
+
+The `.3mf` carries these settings. With the `.stl` files, set the infill yourself.
+
+## Hardware
+
+- 4 × M3×8 countersunk screws (case to back plate)
+- 4 × M2.5×6 screws (relay)
+- 2 × countersunk wall screws, up to 4 mm. The holes are 62 mm apart.
+
+## Assembly
+
+1. Screw the back plate to the wall, with the cable cradle on the left.
+2. Screw the relay onto its four posts, COM/NO/NC terminals towards the lamp cable.
+3. **YD-RP2040:** chips and USB-C facing the plate, USB-C on the right. Slide it in at an angle under the radar posts, press it against the stop and fix it with hot glue.
+4. **C4002:** lay it on the four posts above the RP2040, **gold antenna patches facing the room**.
+5. Lay the lamp cable in the cradle and fix it with hot glue.
+6. Put the case on and tighten the four side screws.
+
+The radar sits 6.2 mm behind a 3.6 mm thick plate, following
+[DFRobot's enclosure notes](https://community.dfrobot.com/makelog-318788.html). Keep metal and metallic paint off the front.

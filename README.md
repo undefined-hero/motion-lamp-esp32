@@ -135,7 +135,7 @@ With `DEBUG` on, Serial Monitor prints the sensor state whenever it changes, for
 ```
 firmware/motion_lamp/motion_lamp.ino   Arduino IDE firmware
 firmware/motion_lamp.uf2               ready-built firmware for YD-RP2040 (drag and drop)
-enclosure/                             3D-printable enclosure (STL + OpenSCAD)
+enclosure/                             3D-printable enclosure (STL, 3MF, STEP)
 docs/wiring.svg                        wiring diagram
 README.md                              this file
 LICENSE                                MIT license
