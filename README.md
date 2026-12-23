@@ -119,6 +119,8 @@ The C4002 is very sensitive: it detects breathing up to ~10 m away and sees thro
 4. Lower the sensitivity to `0`.
 5. Run the environment calibration: set `SENSOR_RUN_CALIBRATION = true`, upload, leave the room within 10 s and stay out for ~40 s. Then set it back to `false` and upload again.
 
+If the lamp reacts to people behind a wall, try the low-sensitivity version in [`firmware/motion_lamp_4m_low/`](firmware/motion_lamp_4m_low/).
+
 With `DEBUG` on, Serial Monitor prints the sensor state whenever it changes, for example `Sensor: static presence` or `Sensor: no target`.
 
 ## Notes
@@ -138,6 +140,7 @@ With `DEBUG` on, Serial Monitor prints the sensor state whenever it changes, for
 ```
 firmware/motion_lamp/motion_lamp.ino   Arduino IDE firmware
 firmware/motion_lamp.uf2               ready-built firmware for YD-RP2040 (drag and drop)
+firmware/motion_lamp_4m_low/            4 m, low-sensitivity version (code + UF2)
 enclosure/                             3D-printable enclosure (STL, 3MF, STEP)
 docs/wiring.svg                        wiring diagram
 README.md                              this file
